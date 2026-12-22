@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thiệp mời sinh nhật</title>
+<meta property="og:title" content="Bạn được mời đến tiệc sinh nhật!">
+<meta property="og:description" content="Mở thiệp để xem chi tiết và xác nhận tham dự nhé.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F0B1F;--card:#1B1438;--pink:#FF3D8B;--lime:#E8FF4D;--text:#F5F1FF}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--bg);color:var(--text);font-family:'Be Vietnam Pro',system-ui,sans-serif;overflow-x:hidden}
+.deco{position:fixed;pointer-events:none;z-index:0}
+.ring{border-radius:50%;border:3px solid var(--pink);animation:pulse 4s ease-in-out infinite}
+.r1{top:-90px;right:-90px;width:260px;height:260px}
+.r2{top:-40px;right:-40px;width:160px;height:160px;border-color:var(--lime);animation-delay:-2s}
+.r3{bottom:-70px;left:-70px;width:200px;height:200px;animation-delay:-1s}
+.smile{top:52px;right:34px;--r:14deg;animation:bob 3.2s ease-in-out infinite}
+.sp1{top:140px;right:24px;animation:twinkle 2.2s ease-in-out infinite}
+.sp2{bottom:72px;right:40px;animation:twinkle 2.2s ease-in-out -1.1s infinite}
+.heart{bottom:56px;left:30px;--r:-12deg;animation:bob 2.6s ease-in-out -1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-10px) rotate(calc(var(--r) + 8deg))}}
+@keyframes twinkle{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.15);opacity:1}}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.wrap{position:relative;z-index:1;max-width:560px;min-height:100vh;min-height:100dvh;margin:0 auto;padding:40px 24px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+.tag{margin:0;font-size:12px;font-weight:700;letter-spacing:4px;color:var(--lime)}
+h1{margin:0;font:900 clamp(64px,23vw,96px)/.9 'Montserrat',sans-serif;letter-spacing:-2px}
+h1 span{color:var(--pink)}
+.tape{position:relative;left:50%;width:140vw;transform:translateX(-50%) rotate(-4deg);background:var(--pink);color:var(--bg);border-radius:999px;overflow:hidden;padding:9px 0}
+.track{display:flex;width:max-content;font:800 13px 'Montserrat',sans-serif;letter-spacing:3px;white-space:nowrap;animation:marquee 18s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.card{margin-top:8px;padding:22px;border:2px solid var(--lime);border-radius:28px;background:var(--card);box-shadow:6px 6px 0 var(--pink);transform:rotate(-2deg);display:flex;flex-direction:column;gap:12px}
+.pop{animation:pop .7s cubic-bezier(.2,1.4,.4,1) both}
+.leave{animation:leave .35s ease-in forwards}
+@keyframes pop{from{opacity:0;transform:translateY(40px) rotate(4deg) scale(.9)}to{opacity:1;transform:rotate(-2deg)}}
+@keyframes leave{to{opacity:0;transform:translateY(-30px) rotate(-6deg) scale(.9)}}
+.k2{margin:0;font-size:11px;font-weight:700;letter-spacing:3px;color:var(--lime)}
+.hint{margin:0;font-size:15px;line-height:1.5}
+.field{width:100%;min-height:54px;padding:0 20px;border:2px solid var(--lime);border-radius:999px;background:var(--bg);color:var(--text);font:600 18px 'Be Vietnam Pro',sans-serif}
+.field:focus-visible,.btn:focus-visible,.link:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.err{margin:0;min-height:1.2em;font-size:13px;color:var(--pink)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:999px;font:800 15px 'Montserrat',sans-serif;letter-spacing:1px;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-yes{background:var(--lime);color:var(--bg);box-shadow:4px 4px 0 var(--pink)}
+.btn-no{background:transparent;color:var(--text);border:2px solid var(--text)}
+.btn-yes:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--pink)}
+.btn-yes:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--pink)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn[aria-pressed="true"]{outline:3px solid var(--text);outline-offset:3px}
+.name{margin:0;font:800 clamp(24px,8vw,30px)/1.15 'Montserrat',sans-serif;overflow-wrap:anywhere}
+.name .w{display:inline-block;white-space:nowrap}
+.name .l{display:inline-block;opacity:0;animation:letter .5s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(var(--i)*45ms + .35s)}
+@keyframes letter{from{opacity:0;transform:translateY(14px) scale(.6)}to{opacity:1;transform:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:14px;align-items:baseline}
+.k{flex:none;width:74px;font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pink)}
+.v{font-size:15px;font-weight:500}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cd div{padding:8px 0;border-radius:14px;background:var(--bg);text-align:center}
+.cd b{display:block;font:800 22px 'Montserrat',sans-serif;font-variant-numeric:tabular-nums;color:var(--lime)}
+.cd small{font-size:10px;letter-spacing:1px}
+.actions{display:flex;flex-direction:column;gap:12px;margin-top:4px}
+.msg{margin:0;min-height:1.5em;font-weight:600;text-align:center;overflow-wrap:anywhere}
+.link{align-self:center;padding:6px;border:0;background:none;color:var(--text);font:500 13px 'Be Vietnam Pro',sans-serif;text-decoration:underline;cursor:pointer}
+header,#gate,#invite{width:100%;max-width:440px;align-self:center}
+#done{width:100%;max-width:560px;padding:0;overflow:hidden;gap:0}
+.wrap.compact .tag{display:none}
+.wrap.compact h1{font-size:clamp(44px,14vw,60px)}
+.pad{display:flex;flex-direction:column;align-items:center;gap:14px;padding:28px 22px 24px;text-align:center}
+.badge{position:relative;width:84px;height:84px}
+.badge::after{content:'';position:absolute;inset:0;border-radius:50%;border:3px solid var(--lime);opacity:0;animation:ripple 1.4s .9s ease-out 2}
+.bc{stroke-dasharray:214;stroke-dashoffset:214;animation:draw .6s .2s ease forwards}
+.bk{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .4s .75s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ripple{from{transform:scale(.8);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.ok{margin:0;font:900 clamp(30px,9vw,40px)/1 'Montserrat',sans-serif;letter-spacing:2px;color:var(--lime);animation:slam .5s .55s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes slam{from{opacity:0;transform:scale(2) rotate(-6deg)}to{opacity:1;transform:none}}
+.who{margin:0;font:800 clamp(24px,8vw,32px)/1.15 'Montserrat',sans-serif;overflow-wrap:anywhere}
+.ticket{width:100%;padding:16px 18px;border-radius:20px;background:var(--bg);text-align:left;display:flex;flex-direction:column;gap:12px}
+.ticket .k{width:88px}
+.rise{opacity:0;animation:rise .5s ease forwards;animation-delay:calc(var(--d)*90ms + .9s)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.note{display:flex;align-items:center;gap:10px;width:100%;padding:14px 22px;background:var(--lime);color:var(--bg);font:600 14px/1.4 'Be Vietnam Pro',sans-serif;text-align:left;overflow-wrap:anywhere}
+.ni{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bg);color:var(--lime);font:800 13px 'Montserrat',sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="deco ring r1" aria-hidden="true"></div>
+<div class="deco ring r2" aria-hidden="true"></div>
+<div class="deco ring r3" aria-hidden="true"></div>
+<svg class="deco smile" width="58" height="58" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#E8FF4D"/><circle cx="8.5" cy="10" r="1.3" fill="#0F0B1F"/><circle cx="15.5" cy="10" r="1.3" fill="#0F0B1F"/><path d="M7.5 14c1.5 2.4 7.5 2.4 9 0" fill="none" stroke="#0F0B1F" stroke-width="1.6" stroke-linecap="round"/></svg>
+<svg class="deco sp1" width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#FF3D8B"/></svg>
+<svg class="deco sp2" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.4 9.6L24 12l-9.6 2.4L12 24l-2.4-9.6L0 12l9.6-2.4z" fill="#E8FF4D"/></svg>
+<svg class="deco heart" width="36" height="36" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z" fill="#FF3D8B"/></svg>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <p class="tag">PARTY NIGHT</p>
+    <h1>SINH<br><span>NHẬT</span></h1>
+  </header>
+  <div class="tape" aria-hidden="true"><div class="track" id="track"></div></div>
+
+  <section id="gate" class="card pop" aria-label="Nhập tên để mở thiệp">
+    <form id="gateForm" novalidate style="display:flex;flex-direction:column;gap:12px">
+      <p class="k2">BẠN CÓ MỘT LỜI MỜI</p>
+      <label class="hint" for="nameInput">Nhập họ tên để mở thiệp nhé:</label>
+      <input id="nameInput" class="field" type="text" maxlength="40" autocomplete="name" placeholder="Họ và tên của bạn">
+      <p id="gateErr" class="err" role="alert"></p>
+      <button class="btn btn-yes" type="submit">MỞ THIỆP</button>
+    </form>
+  </section>
+
+  <section id="invite" class="card pop" hidden aria-label="Thiệp mời">
+    <p class="k2">DÀNH CHO</p>
+    <p class="name"><span class="sr" id="nameSr"></span><span id="nameAnim" aria-hidden="true"></span></p>
+    <p class="hint">Tới quẩy sinh nhật của <strong id="host"></strong></p>
+    <div class="rows">
+      <div class="row"><span class="k">NGÀY</span><span class="v" id="date"></span></div>
+      <div class="row"><span class="k">GIỜ</span><span class="v" id="time"></span></div>
+      <div class="row"><span class="k">ĐỊA ĐIỂM</span><span class="v" id="place"></span></div>
+    </div>
+    <div class="cd" id="cd" hidden aria-hidden="true">
+      <div><b id="cdd">0</b><small>NGÀY</small></div><div><b id="cdh">00</b><small>GIỜ</small></div><div><b id="cdm">00</b><small>PHÚT</small></div><div><b id="cds">00</b><small>GIÂY</small></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-yes" id="yes" type="button" aria-pressed="false">MÌNH SẼ CÓ MẶT</button>
+      <button class="btn btn-no" id="no" type="button" aria-pressed="false">RẤT TIẾC, MÌNH BẬN</button>
+      <a class="btn btn-no" id="map" href="#" target="_blank" rel="noopener" hidden>XEM BẢN ĐỒ</a>
+    </div>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <button class="link" id="change" type="button">Không phải bạn? Đổi tên</button>
+  </section>
+
+  <section id="done" class="card pop" hidden aria-label="Đã xác nhận tham dự">
+    <div class="pad">
+      <div class="badge" aria-hidden="true"><svg width="84" height="84" viewBox="0 0 80 80"><circle class="bc" cx="40" cy="40" r="34" fill="none" stroke="#E8FF4D" stroke-width="5"/><path class="bk" d="M24 41l11 11 21-24" fill="none" stroke="#E8FF4D" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h2 class="ok">ĐÃ XÁC NHẬN</h2>
+      <p class="who rise" style="--d:0" id="doneName"></p>
+      <p class="hint rise" style="--d:1">Hẹn gặp bạn tại sinh nhật của <strong id="doneHost"></strong></p>
+      <div class="ticket">
+        <div class="row rise" style="--d:2"><span class="k">NGÀY</span><span class="v" id="date2"></span></div>
+        <div class="row rise" style="--d:3"><span class="k">GIỜ</span><span class="v" id="time2"></span></div>
+        <div class="row rise" style="--d:4"><span class="k">ĐỊA ĐIỂM</span><span class="v" id="place2"></span></div>
+      </div>
+      <a class="btn btn-no rise" style="--d:5" id="map2" href="#" target="_blank" rel="noopener" hidden>XEM BẢN ĐỒ</a>
+      <button class="link" id="redo" type="button">Đổi ý? Quay lại thiệp</button>
+    </div>
+    <div class="note rise" style="--d:6" id="note"><span class="ni" aria-hidden="true">!</span><span id="noteText"></span></div>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ====== SỬA THÔNG TIN Ở ĐÂY ====== */
+  const CONFIG = {
+    hostName: 'TRỌNG PHÚC',
+    dateText: '19/ 01/ 2027',
+    timeText: '19H30',
+    placeText: 'THE GANG UrBAN',
+    noteText: '*Share BILL nha cả nhà, quà thêm quà càng vui ạ!', // dòng chú thích ở góc dưới thẻ xác nhận, để trống nếu không cần
+    mapUrl: 'https://maps.app.goo.gl/YdTMVf8wh6eyE6Yj6',      // link Google Maps (https://...), để trống nếu không cần
+    partyISO: '',    // vd: '2027-01-20T18:00:00+07:00' để hiện đếm ngược, để trống nếu không cần
+    sheetUrl: 'https://script.google.com/macros/s/AKfycbw3Or-2WyyQKU4GuFFntrYZI-2K0zVk9nS13eKhjGdkp8pGZnS_ZkNT7xGRB2TiUEtq/exec'     // link Web app của Google Apps Script (xem HUONG-DAN.md)
+  };
+  /* ================================= */
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+  const clean = s => String(s || '').normalize('NFC').replace(/\s+/g, ' ').trim().slice(0, 40);
+
+  let id = store.get('inv_id');
+  if (!id) {
+    id = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random().toString(36).slice(2)).slice(0, 36);
+    store.set('inv_id', id);
+  }
+  let name = '';
+  let cdTimer = 0;
+
+  /* Chữ chạy trên dải băng */
+  const group = Array(40).fill('PARTY •').join(' ');
+  for (let i = 0; i < 2; i++) { const s = document.createElement('span'); s.textContent = group + ' '; $('track').appendChild(s); }
+
+  /* Thông tin tiệc */
+  $('host').textContent = CONFIG.hostName;
+  $('date').textContent = CONFIG.dateText;
+  $('time').textContent = CONFIG.timeText;
+  $('place').textContent = CONFIG.placeText;
+  if (/^https:\/\//.test(CONFIG.mapUrl)) { $('map').href = CONFIG.mapUrl; $('map').hidden = false; $('map2').href = CONFIG.mapUrl; $('map2').hidden = false; }
+  $('doneHost').textContent = CONFIG.hostName;
+  $('date2').textContent = CONFIG.dateText;
+  $('time2').textContent = CONFIG.timeText;
+  $('place2').textContent = CONFIG.placeText;
+  $('noteText').textContent = CONFIG.noteText;
+  $('note').hidden = !CONFIG.noteText;
+
+  /* Pháo giấy */
+  function confetti(big) {
+    if (reduce) return;
+    const c = $('confetti'), x = c.getContext('2d');
+    const W = c.width = innerWidth, H = c.height = innerHeight;
+    const colors = ['#FF3D8B', '#E8FF4D', '#F5F1FF', '#7C5CFF'];
+    const ps = Array.from({ length: big ? 170 : 100 }, () => ({
+      x: W / 2 + (Math.random() - .5) * 80, y: H * .6,
+      vx: (Math.random() - .5) * 15, vy: -(Math.random() * 15 + 6), g: .35 + Math.random() * .2,
+      s: 6 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - .5) * .4,
+      c: colors[Math.random() * colors.length | 0], bar: Math.random() < .5
+    }));
+    let f = 0;
+    (function tick() {
+      x.clearRect(0, 0, W, H);
+      ps.forEach(p => {
+        p.vy += p.g; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.r += p.vr;
+        x.save(); x.translate(p.x, p.y); x.rotate(p.r); x.fillStyle = p.c;
+        if (p.bar) x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        else { x.beginPath(); x.arc(0, 0, p.s / 2.5, 0, 7); x.fill(); }
+        x.restore();
+      });
+      if (++f < 200) requestAnimationFrame(tick); else x.clearRect(0, 0, W, H);
+    })();
+  }
+
+  /* Tên hiện từng chữ */
+  function buildName(n) {
+    $('nameSr').textContent = n;
+    const box = $('nameAnim'); box.textContent = '';
+    let i = 0;
+    n.split(' ').forEach((word, wi, arr) => {
+      const w = document.createElement('span'); w.className = 'w';
+      Array.from(word).forEach(ch => {
+        const l = document.createElement('span'); l.className = 'l'; l.textContent = ch; l.style.setProperty('--i', i++); w.appendChild(l);
+      });
+      box.appendChild(w);
+      if (wi < arr.length - 1) box.appendChild(document.createTextNode(' '));
+    });
+  }
+
+  /* Đếm ngược */
+  function startCountdown() {
+    clearTimeout(cdTimer);
+    const t = Date.parse(CONFIG.partyISO), box = $('cd');
+    if (!t || t <= Date.now()) { box.hidden = true; return; }
+    box.hidden = false;
+    const pad = n => String(n).padStart(2, '0');
+    (function tick() {
+      let s = Math.max(0, Math.floor((t - Date.now()) / 1000));
+      const d = Math.floor(s / 86400); s %= 86400;
+      const h = Math.floor(s / 3600); s %= 3600;
+      $('cdd').textContent = d; $('cdh').textContent = pad(h); $('cdm').textContent = pad(Math.floor(s / 60)); $('cds').textContent = pad(s % 60);
+      if (t > Date.now()) cdTimer = setTimeout(tick, 1000); else box.hidden = true;
+    })();
+  }
+
+  /* Trạng thái đã chọn */
+  function setStatus(st) {
+    $('yes').setAttribute('aria-pressed', String(st === 'yes'));
+    $('no').setAttribute('aria-pressed', String(st === 'no'));
+    $('msg').textContent = st === 'yes' ? 'Tuyệt vời! Hẹn gặp bạn nhé, ' + name + '!'
+      : st === 'no' ? 'Tiếc quá, hẹn bạn dịp khác nha, ' + name + '!' : '';
+  }
+
+  function setName(n) {
+    n = clean(n);
+    if (n !== store.get('inv_name')) store.set('inv_choice', '');
+    name = n; store.set('inv_name', n);
+  }
+
+  function show(which) {
+    ['gate', 'invite', 'done'].forEach(k => { $(k).hidden = k !== which; });
+    document.querySelector('.wrap').classList.toggle('compact', which === 'done');
+  }
+  function openInvite(withConfetti) {
+    show('invite');
+    buildName(name); setStatus(store.get('inv_choice')); startCountdown();
+    if (withConfetti) confetti(false);
+  }
+  function openDone(withConfetti) {
+    clearTimeout(cdTimer);
+    show('done');
+    $('doneName').textContent = name;
+    if (withConfetti) confetti(true);
+  }
+  function enter(withConfetti) {
+    if (store.get('inv_choice') === 'yes') openDone(withConfetti); else openInvite(withConfetti);
+  }
+
+  /* Gửi câu trả lời */
+  async function rsvp(status) {
+    const yes = $('yes'), no = $('no');
+    yes.disabled = no.disabled = true; $('msg').textContent = 'Đang gửi…';
+    try {
+      if (CONFIG.sheetUrl) {
+        await fetch(CONFIG.sheetUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ id: id, name: name, status: status }) });
+      } else {
+        console.warn('Chưa điền sheetUrl nên câu trả lời chưa được lưu về Google Sheet.');
+      }
+      store.set('inv_choice', status); setStatus(status);
+      if (status === 'yes') openDone(true);
+    } catch (err) {
+      $('msg').textContent = 'Chưa gửi được, bạn kiểm tra mạng rồi thử lại nhé.';
+    } finally {
+      yes.disabled = no.disabled = false;
+    }
+  }
+
+  $('gateForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = clean($('nameInput').value);
+    if (!v) { $('gateErr').textContent = 'Nhập tên của bạn để mở thiệp nhé!'; $('nameInput').focus(); return; }
+    $('gateErr').textContent = '';
+    setName(v);
+    const g = $('gate'); g.classList.add('leave');
+    setTimeout(() => { g.classList.remove('leave'); enter(true); }, reduce ? 0 : 350);
+  });
+  $('yes').addEventListener('click', () => rsvp('yes'));
+  $('no').addEventListener('click', () => rsvp('no'));
+  $('redo').addEventListener('click', () => openInvite(false));
+  $('change').addEventListener('click', () => {
+    clearTimeout(cdTimer);
+    show('gate');
+    $('nameInput').value = name; $('nameInput').focus();
+  });
+
+  /* Mở trang: link riêng ?ten=..., hoặc tên đã nhập lần trước */
+  const fromLink = clean(new URLSearchParams(location.search).get('ten'));
+  const saved = clean(store.get('inv_name'));
+  if (fromLink) { setName(fromLink); enter(true); }
+  else if (saved) { name = saved; $('nameInput').value = saved; enter(false); }
+})();
+</script>
+</body>
+</html>
